@@ -1,1 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buddhadeb Ghosh | Portfolio</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:#080b14;
+ color:white;
+ font-family:Poppins,sans-serif;
+ overflow-x:hidden;
+}
+
+/* WELCOME SCREEN */
+
+#welcome{
+ position:fixed;
+ inset:0;
+ background:radial-gradient(circle,#202c43,#070912);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ z-index:1000;
+ transition:opacity 1.5s,visibility 1.5s;
+}
+
+#welcome.hide{
+ opacity:0;
+ visibility:hidden;
+}
+
+.welcome-text{
+ font-family:Cinzel,serif;
+ font-size:clamp(45px,12vw,100px);
+ letter-spacing:10px;
+ color:#e6c88d;
+ text-shadow:0 0 30px #cba45b;
+ animation:appear 2s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:scale(.7)}
+ to{opacity:1;transform:scale(1)}
+}
+
+/* FALLING CIVIL INSTRUMENTS */
+
+.falling{
+ position:absolute;
+ top:-60px;
+ color:#e8c98d;
+ animation:fall linear forwards;
+ pointer-events:none;
+ white-space:nowrap;
+}
+
+@keyframes fall{
+ to{
+ transform:translateY(115vh) rotate(360deg);
+ opacity:0;
+ }
+}
+
+/* MAIN WEBSITE */
+
+#website{
+ opacity:0;
+ transition:opacity 2s;
+}
+
+#website.show{opacity:1}
+
+.hero{
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:40px 20px;
+ position:relative;
+ background:
+ linear-gradient(#070b15c9,#070b15e8),
+ url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1400")
+ center/cover;
+}
+
+.profile{
+ width:190px;
+ height:190px;
+ border-radius:50%;
+ border:3px solid #d6b878;
+ padding:5px;
+ box-shadow:0 0 35px #d6b87855;
+ margin-bottom:30px;
+}
+
+.profile img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center 35%;
+ border-radius:50%;
+}
+
+.name{
+ font-family:"Great Vibes",cursive;
+ font-size:clamp(48px,10vw,85px);
+ color:#e8ca91;
+ min-height:100px;
+}
+
+.name span{
+ display:inline-block;
+ opacity:0;
+ animation:write .15s forwards;
+}
+
+@keyframes write{
+ to{opacity:1}
+}
+
+.line{
+ width:0;
+ height:2px;
+ background:#d6b878;
+ margin:10px auto 20px;
+ animation:expand 2s 2s forwards;
+}
+
+@keyframes expand{
+ to{width:220px}
+}
+
+.subtitle{
+ letter-spacing:3px;
+ color:#d3c5a6;
+ font-size:13px;
+}
+
+.scroll{
+ position:absolute;
+ bottom:30px;
+ color:#d6b878;
+ font-size:12px;
+ letter-spacing:3px;
+}
+
+/* ABOUT */
+
+section{
+ max-width:950px;
+ margin:auto;
+ padding:85px 25px;
+}
+
+.heading{
+ color:#d6b878;
+ letter-spacing:4px;
+ font-size:13px;
+}
+
+h2{
+ font-family:Cinzel,serif;
+ font-size:35px;
+ margin:15px 0 25px;
+}
+
+.description{
+ color:#c5c5c5;
+ line-height:2;
+ font-size:15px;
+}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+ margin-top:35px;
+}
+
+.card{
+ padding:25px;
+ border:1px solid #d6b87855;
+ background:#ffffff08;
+ border-radius:12px;
+ transition:.3s;
+}
+
+.card:hover{
+ transform:translateY(-7px);
+ border-color:#d6b878;
+}
+
+.card h3{
+ color:#e8ca91;
+ margin-bottom:12px;
+ font-family:Cinzel,serif;
+}
+
+.card p{
+ color:#c5c5c5;
+ font-size:14px;
+ line-height:2;
+}
+
+footer{
+ text-align:center;
+ padding:35px;
+ color:#888;
+ font-size:12px;
+ border-top:1px solid #ffffff15;
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+
+<div id="welcome">
+ <div class="welcome-text">WELCOME</div>
+</div>
+
+<!-- MAIN -->
+
+<div id="website">
+
+<header class="hero">
+
+ <div class="profile">
+  <img src="profile.jpg" alt="Buddhadeb Ghosh">
+ </div>
+
+ <h1 class="name" id="myName"></h1>
+
+ <div class="line"></div>
+
+ <p class="subtitle">
+ CIVIL ENGINEERING STUDENT
+ </p>
+
+ <div class="scroll">SCROLL TO EXPLORE ↓</div>
+
+</header>
+
+<section>
+
+ <div class="heading">INTRODUCTION</div>
+
+ <h2>About Me</h2>
+
+ <p class="description">
+ Hello! I'm Buddhadeb Ghosh, a Civil Engineering student
+ at Jadavpur University. I am interested in engineering,
+ technology, creativity and learning new things.
+ I believe in continuous learning and personal growth.
+ </p>
+
+ <div class="cards">
+
+  <div class="card">
+   <h3>Education</h3>
+   <p>
+   University: Jadavpur University<br>
+   Department: Civil Engineering
+   </p>
+  </div>
+
+  <div class="card">
+   <h3>Skills</h3>
+   <p>
+   Communication<br>
+   Coding<br>
+   Engineering
+   </p>
+  </div>
+
+  <div class="card">
+   <h3>Languages</h3>
+   <p>
+   Bengali<br>
+   English<br>
+   Hindi
+   </p>
+  </div>
+
+ </div>
+
+</section>
+
+<footer>
+ © 2026 Buddhadeb Ghosh
+ <br><br>
+ PERSONAL PORTFOLIO
+</footer>
+
+</div>
+
+<script>
+
+// CIVIL ENGINEERING OBJECTS
+
+const objects=[
+ "📐","📏","⚙️","🏗️","🚧","🧭",
+ "THEODOLITE","TOTAL STATION","LEVEL",
+ "📊","📍","🔩"
+];
+
+function fallingObjects(){
+
+ for(let i=0;i<35;i++){
+
+  let item=document.createElement("div");
+
+  item.className="falling";
+
+  item.innerText=
+  objects[Math.floor(Math.random()*objects.length)];
+
+  item.style.left=Math.random()*100+"vw";
+
+  item.style.animationDuration=
+  (4+Math.random()*5)+"s";
+
+  item.style.animationDelay=
+  Math.random()*2+"s";
+
+  item.style.fontSize=
+  (16+Math.random()*15)+"px";
+
+  document.getElementById("welcome").appendChild(item);
+
+  setTimeout(()=>item.remove(),11000);
+ }
+}
+
+// HANDWRITING STYLE NAME
+
+function writeName(){
+
+ const name="Buddhadeb Ghosh";
+
+ const target=document.getElementById("myName");
+
+ [...name].forEach((letter,index)=>{
+
+  let span=document.createElement("span");
+
+  span.innerText=letter===" "?"\u00a0":letter;
+
+  span.style.animationDelay=(index*.17)+"s";
+
+  target.appendChild(span);
+
+ });
+}
+
+fallingObjects();
+
+setTimeout(()=>{
+
+ document.getElementById("welcome").classList.add("hide");
+
+ document.getElementById("website").classList.add("show");
+
+ writeName();
+
+},6500);
+
+</script>
+
+</body>
+</html>
