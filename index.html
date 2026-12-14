@@ -1,13 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buddhadeb Ghosh | Portfolio</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<style>
+<title>Buddhadeb Ghosh | Portfolio</title><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"><style>
 *{
     margin:0;
     padding:0;
@@ -26,7 +21,8 @@ body{
 #welcome{
     position:fixed;
     inset:0;
-    background:radial-gradient(circle,#17233b,#050812 75%);
+    background:
+    radial-gradient(circle,#17233b,#050812 75%);
     display:flex;
     justify-content:center;
     align-items:center;
@@ -104,6 +100,23 @@ header{
     padding:30px 20px;
     background:
     radial-gradient(circle at center,#19243b 0%,#070b16 70%);
+    position:relative;
+}
+
+/* SUBTLE CIVIL ENGINEERING BACKGROUND */
+
+header::before,
+section::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:.055;
+    background-image:
+    repeating-linear-gradient(0deg,transparent 0px,transparent 39px,#b99b59 40px),
+    repeating-linear-gradient(90deg,transparent 0px,transparent 39px,#b99b59 40px);
+    background-size:40px 40px;
+    mask-image:linear-gradient(to bottom,black,transparent);
 }
 
 .profile-img{
@@ -114,6 +127,8 @@ header{
     border:3px solid #d9b96b;
     box-shadow:0 0 30px rgba(217,185,107,.3);
     margin-bottom:25px;
+    position:relative;
+    z-index:1;
 }
 
 .name{
@@ -121,6 +136,8 @@ header{
     font-size:clamp(48px,10vw,85px);
     color:#e8c878;
     margin-bottom:12px;
+    position:relative;
+    z-index:1;
 }
 
 .line{
@@ -135,6 +152,8 @@ header{
     letter-spacing:4px;
     font-size:14px;
     color:#ddd;
+    position:relative;
+    z-index:1;
 }
 
 .scroll{
@@ -155,6 +174,7 @@ section{
     max-width:950px;
     margin:auto;
     padding:65px 22px;
+    position:relative;
 }
 
 .section-title{
@@ -165,6 +185,8 @@ section{
     margin-bottom:35px;
 }
 
+/* ABOUT CARD */
+
 .card{
     background:linear-gradient(145deg,#121c30,#0b1120);
     border:1px solid rgba(217,185,107,.25);
@@ -172,33 +194,92 @@ section{
     padding:28px;
     margin-bottom:20px;
     box-shadow:0 8px 25px rgba(0,0,0,.2);
+    position:relative;
 }
 
-.card h3{
+/* THREE BOXES IN ONE ROW */
+
+.info-row{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:15px;
+    align-items:start;
+}
+
+.info-box{
+    background:linear-gradient(145deg,#121c30,#0b1120);
+    border:1px solid rgba(217,185,107,.35);
+    border-radius:14px;
+    padding:22px 16px;
+    min-height:115px;
+    cursor:pointer;
+    transition:
+        transform .4s ease,
+        background .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease;
+    overflow:hidden;
+    position:relative;
+    z-index:1;
+}
+
+.info-box:hover{
+    border-color:#e8c878;
+    box-shadow:0 0 20px rgba(217,185,107,.15);
+    transform:translateY(-4px);
+}
+
+.info-box.active{
+    transform:scale(1.08);
+    background:linear-gradient(145deg,#1c2b46,#111a2d);
+    border-color:#e8c878;
+    box-shadow:0 12px 35px rgba(217,185,107,.2);
+    z-index:5;
+}
+
+.info-box h3{
     color:#e8c878;
-    margin-bottom:12px;
     font-family:'Cinzel',serif;
+    font-size:clamp(12px,2vw,17px);
+    text-align:center;
+    margin-bottom:12px;
 }
 
-.card p{
+.info-content{
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    transition:max-height .5s ease,opacity .4s ease;
+}
+
+.info-box.active .info-content{
+    max-height:300px;
+    opacity:1;
+}
+
+.info-content p{
     color:#c5c9d2;
     line-height:1.9;
-    font-size:14px;
+    font-size:13px;
+    margin-bottom:7px;
 }
 
-.skills{
+.info-content .skills{
     display:flex;
     flex-wrap:wrap;
-    gap:12px;
+    gap:8px;
+    justify-content:center;
 }
 
 .skill{
     border:1px solid #b99b59;
-    padding:10px 17px;
+    padding:8px 12px;
     border-radius:30px;
     color:#e8c878;
-    font-size:13px;
+    font-size:12px;
 }
+
+/* FOOTER */
 
 footer{
     text-align:center;
@@ -208,7 +289,10 @@ footer{
     font-size:12px;
 }
 
+/* MOBILE */
+
 @media(max-width:600px){
+
     .profile-img{
         width:135px;
         height:135px;
@@ -218,91 +302,109 @@ footer{
         font-size:11px;
         letter-spacing:2px;
     }
+
+    section{
+        padding:50px 15px;
+    }
+
+    .info-row{
+        gap:8px;
+    }
+
+    .info-box{
+        padding:17px 8px;
+        min-height:95px;
+    }
+
+    .info-box h3{
+        font-size:11px;
+    }
+
+    .info-box.active{
+        transform:scale(1.045);
+    }
+
+    .info-content p{
+        font-size:11px;
+    }
+
+    .skill{
+        font-size:10px;
+        padding:6px 9px;
+    }
 }
-</style>
-</head>
-
-<body>
-
-<!-- WELCOME INTRO -->
-
-<div id="welcome">
+</style></head><body><!-- WELCOME INTRO --><div id="welcome">
     <div class="welcome-text">
         <span id="typed"></span><span class="cursor" id="cursor"></span>
     </div>
+</div><!-- PORTFOLIO --><div id="portfolio"><header><img src="profile.jpg" class="profile-img" alt="Buddhadeb Ghosh">
+
+<h1 class="name">Buddhadeb Ghosh</h1>
+
+<div class="line"></div>
+
+<p class="subtitle">CIVIL ENGINEERING STUDENT</p>
+
+<p class="scroll">SCROLL TO EXPLORE ↓</p>
+
+</header><section>
+    <h2 class="section-title">About Me</h2><div class="card">
+    <p style="color:#c5c9d2;line-height:1.9;font-size:14px;">
+        Hello! I am Buddhadeb Ghosh, a Civil Engineering student
+        at Jadavpur University. I am passionate about engineering,
+        technology and learning new things.
+    </p>
 </div>
 
-<!-- PORTFOLIO -->
+</section><!-- EDUCATION SKILLS LANGUAGES --><section><h2 class="section-title">My Profile</h2>
 
-<div id="portfolio">
+<div class="info-row">
 
-<header>
+    <!-- EDUCATION -->
 
-    <img src="profile.jpg" class="profile-img" alt="Buddhadeb Ghosh">
+    <div class="info-box" onclick="toggleBox(this)">
+        <h3>Education</h3>
 
-    <h1 class="name">Buddhadeb Ghosh</h1>
-
-    <div class="line"></div>
-
-    <p class="subtitle">CIVIL ENGINEERING STUDENT</p>
-
-    <p class="scroll">SCROLL TO EXPLORE ↓</p>
-
-</header>
-
-<section>
-    <h2 class="section-title">About Me</h2>
-
-    <div class="card">
-        <p>
-            Hello! I am Buddhadeb Ghosh, a Civil Engineering student
-            at Jadavpur University. I am passionate about engineering,
-            technology and learning new things.
-        </p>
-    </div>
-</section>
-
-<section>
-    <h2 class="section-title">Education</h2>
-
-    <div class="card">
-        <h3>Jadavpur University</h3>
-        <p>Bachelor's Degree in Civil Engineering</p>
-    </div>
-</section>
-
-<section>
-    <h2 class="section-title">Skills</h2>
-
-    <div class="card">
-        <div class="skills">
-            <span class="skill">Communication</span>
-            <span class="skill">Coding</span>
-            <span class="skill">Engineering</span>
-            <span class="skill">Problem Solving</span>
+        <div class="info-content">
+            <p><strong>Jadavpur University</strong></p>
+            <p>Bachelor's Degree in Civil Engineering</p>
         </div>
     </div>
-</section>
 
-<section>
-    <h2 class="section-title">Languages</h2>
+    <!-- SKILLS -->
 
-    <div class="card">
-        <div class="skills">
-            <span class="skill">Bengali</span>
-            <span class="skill">English</span>
-            <span class="skill">Hindi</span>
+    <div class="info-box" onclick="toggleBox(this)">
+        <h3>Skills</h3>
+
+        <div class="info-content">
+            <div class="skills">
+                <span class="skill">Communication</span>
+                <span class="skill">Coding</span>
+                <span class="skill">Engineering</span>
+                <span class="skill">Problem Solving</span>
+            </div>
         </div>
     </div>
-</section>
 
-<footer>
+    <!-- LANGUAGES -->
+
+    <div class="info-box" onclick="toggleBox(this)">
+        <h3>Languages</h3>
+
+        <div class="info-content">
+            <div class="skills">
+                <span class="skill">Bengali</span>
+                <span class="skill">English</span>
+                <span class="skill">Hindi</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</section><footer>
     © 2026 Buddhadeb Ghosh | All Rights Reserved
-</footer>
-
-</div>
-
-<script>
+</footer></div><script>
 
 /* CIVIL ENGINEERING EMOJIS */
 
@@ -331,6 +433,23 @@ for(let i=0;i<35;i++){
     welcome.appendChild(item);
 }
 
+/* CLICK TO EXPAND BOX */
+
+function toggleBox(selectedBox){
+
+    const boxes = document.querySelectorAll(".info-box");
+
+    boxes.forEach(box=>{
+
+        if(box === selectedBox){
+            box.classList.toggle("active");
+        }else{
+            box.classList.remove("active");
+        }
+
+    });
+
+}
 
 /* KEYBOARD SOUND */
 
@@ -359,7 +478,6 @@ function enableSound(){
 /* First tap activates sound */
 
 document.addEventListener("pointerdown",enableSound,{once:true});
-
 
 function keySound(isBackspace=false){
 
@@ -392,7 +510,6 @@ function keySound(isBackspace=false){
     oscillator.stop(audioContext.currentTime+0.05);
 }
 
-
 /* TYPING AND REVERSE TYPING */
 
 const word = "WELCOME";
@@ -410,12 +527,10 @@ function typeWelcome(){
 
         keySound(false);
 
-        // Classic slow typing
         setTimeout(typeWelcome,280);
 
     }else{
 
-        // Pause after completing WELCOME
         setTimeout(reverseWelcome,2000);
     }
 }
@@ -429,7 +544,6 @@ function reverseWelcome(){
 
         keySound(true);
 
-        // Slow backspace effect
         setTimeout(reverseWelcome,300);
 
     }else{
@@ -439,7 +553,6 @@ function reverseWelcome(){
         setTimeout(showPortfolio,400);
     }
 }
-
 
 /* SHOW PORTFOLIO */
 
@@ -461,7 +574,6 @@ function showPortfolio(){
     },1000);
 }
 
-
 /* AUTO START */
 
 window.addEventListener("load",()=>{
@@ -470,7 +582,5 @@ window.addEventListener("load",()=>{
 
 });
 
-</script>
-
-</body>
+</script></body>
 </html>
