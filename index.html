@@ -1,13 +1,16 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buddhadeb Ghosh | Portfolio</title><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"><style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+<title>Buddhadeb Ghosh | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
 
 body{
     background:#070b16;
@@ -16,13 +19,12 @@ body{
     overflow-x:hidden;
 }
 
-/* WELCOME SCREEN */
+/* WELCOME */
 
 #welcome{
     position:fixed;
     inset:0;
-    background:
-    radial-gradient(circle,#17233b,#050812 75%);
+    background:radial-gradient(circle,#17233b,#050812 75%);
     display:flex;
     justify-content:center;
     align-items:center;
@@ -50,11 +52,7 @@ body{
     animation:blink .7s steps(1) infinite;
 }
 
-@keyframes blink{
-    50%{opacity:0;}
-}
-
-/* FALLING INSTRUMENT EMOJIS */
+@keyframes blink{50%{opacity:0;}}
 
 .falling{
     position:absolute;
@@ -67,15 +65,9 @@ body{
 }
 
 @keyframes fall{
-    0%{
-        transform:translateY(-10vh) rotate(0deg);
-        opacity:0;
-    }
+    0%{transform:translateY(-10vh) rotate(0deg);opacity:0;}
     10%{opacity:1;}
-    100%{
-        transform:translateY(120vh) rotate(360deg);
-        opacity:0;
-    }
+    100%{transform:translateY(120vh) rotate(360deg);opacity:0;}
 }
 
 /* PORTFOLIO */
@@ -86,9 +78,7 @@ body{
     animation:portfolioShow 1.8s ease forwards;
 }
 
-@keyframes portfolioShow{
-    to{opacity:1;}
-}
+@keyframes portfolioShow{to{opacity:1;}}
 
 header{
     min-height:100vh;
@@ -98,15 +88,11 @@ header{
     justify-content:center;
     text-align:center;
     padding:30px 20px;
-    background:
-    radial-gradient(circle at center,#19243b 0%,#070b16 70%);
+    background:radial-gradient(circle at center,#19243b 0%,#070b16 70%);
     position:relative;
 }
 
-/* SUBTLE CIVIL ENGINEERING BACKGROUND */
-
-header::before,
-section::before{
+header::before,section::before{
     content:"";
     position:absolute;
     inset:0;
@@ -164,9 +150,7 @@ section::before{
     animation:updown 2s infinite;
 }
 
-@keyframes updown{
-    50%{transform:translateY(9px);}
-}
+@keyframes updown{50%{transform:translateY(9px);}}
 
 /* SECTIONS */
 
@@ -185,8 +169,6 @@ section{
     margin-bottom:35px;
 }
 
-/* ABOUT CARD */
-
 .card{
     background:linear-gradient(145deg,#121c30,#0b1120);
     border:1px solid rgba(217,185,107,.25);
@@ -197,7 +179,35 @@ section{
     position:relative;
 }
 
-/* THREE BOXES IN ONE ROW */
+/* BEYOND ENGG BUTTON */
+
+.profile-heading{
+    position:relative;
+}
+
+.beyond-button{
+    display:block;
+    margin:0 0 22px auto;
+    padding:11px 20px;
+    background:linear-gradient(135deg,#d9b96b,#9d7936);
+    color:#101522;
+    border:none;
+    border-radius:30px;
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:1px;
+    cursor:pointer;
+    box-shadow:0 4px 18px rgba(217,185,107,.2);
+    transition:.3s;
+}
+
+.beyond-button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 7px 25px rgba(217,185,107,.4);
+}
+
+/* PROFILE BOXES */
 
 .info-row{
     display:grid;
@@ -213,11 +223,7 @@ section{
     padding:22px 16px;
     min-height:115px;
     cursor:pointer;
-    transition:
-        transform .4s ease,
-        background .4s ease,
-        border-color .4s ease,
-        box-shadow .4s ease;
+    transition:transform .4s ease,background .4s ease,border-color .4s ease,box-shadow .4s ease;
     overflow:hidden;
     position:relative;
     z-index:1;
@@ -279,7 +285,104 @@ section{
     font-size:12px;
 }
 
-/* FOOTER */
+/* BEYOND ENGG PAGE */
+
+#beyondPage{
+    display:none;
+    min-height:100vh;
+    padding:35px 20px 60px;
+    background:radial-gradient(circle at top,#19243b,#070b16 65%);
+}
+
+.beyond-container{
+    max-width:800px;
+    margin:auto;
+}
+
+.back-button{
+    background:transparent;
+    border:1px solid #b99b59;
+    color:#e8c878;
+    padding:9px 17px;
+    border-radius:25px;
+    cursor:pointer;
+    font-family:'Poppins',sans-serif;
+}
+
+.beyond-title{
+    text-align:center;
+    font-family:'Cinzel',serif;
+    font-size:clamp(27px,6vw,40px);
+    color:#e8c878;
+    margin:45px 0 12px;
+}
+
+.beyond-subtitle{
+    text-align:center;
+    color:#aeb5c4;
+    font-size:13px;
+    margin-bottom:35px;
+}
+
+.login-card{
+    background:linear-gradient(145deg,#121c30,#0b1120);
+    border:1px solid rgba(217,185,107,.3);
+    border-radius:16px;
+    padding:30px 20px;
+    text-align:center;
+    max-width:470px;
+    margin:30px auto;
+}
+
+.login-card h3{
+    color:#e8c878;
+    font-family:'Cinzel',serif;
+    margin-bottom:15px;
+}
+
+.notice{
+    color:#aeb5c4;
+    font-size:12px;
+    line-height:1.8;
+    margin:15px 0 22px;
+}
+
+#googleButton{
+    display:flex;
+    justify-content:center;
+    margin:15px auto;
+}
+
+#loginStatus{
+    font-size:12px;
+    color:#e8c878;
+    margin-top:15px;
+    line-height:1.7;
+}
+
+#lockedContent{
+    display:none;
+}
+
+.content-card{
+    background:linear-gradient(145deg,#121c30,#0b1120);
+    border:1px solid rgba(217,185,107,.25);
+    border-radius:14px;
+    padding:25px;
+    margin:20px 0;
+}
+
+.content-card h3{
+    font-family:'Cinzel',serif;
+    color:#e8c878;
+    margin-bottom:12px;
+}
+
+.content-card p{
+    color:#c5c9d2;
+    font-size:13px;
+    line-height:1.9;
+}
 
 footer{
     text-align:center;
@@ -292,295 +395,394 @@ footer{
 /* MOBILE */
 
 @media(max-width:600px){
-
-    .profile-img{
-        width:135px;
-        height:135px;
-    }
-
-    .subtitle{
-        font-size:11px;
-        letter-spacing:2px;
-    }
-
-    section{
-        padding:50px 15px;
-    }
-
-    .info-row{
-        gap:8px;
-    }
-
-    .info-box{
-        padding:17px 8px;
-        min-height:95px;
-    }
-
-    .info-box h3{
-        font-size:11px;
-    }
-
-    .info-box.active{
-        transform:scale(1.045);
-    }
-
-    .info-content p{
-        font-size:11px;
-    }
-
-    .skill{
-        font-size:10px;
-        padding:6px 9px;
-    }
+    .profile-img{width:135px;height:135px;}
+    .subtitle{font-size:11px;letter-spacing:2px;}
+    section{padding:50px 15px;}
+    .info-row{gap:8px;}
+    .info-box{padding:17px 8px;min-height:95px;}
+    .info-box h3{font-size:11px;}
+    .info-box.active{transform:scale(1.045);}
+    .info-content p{font-size:11px;}
+    .skill{font-size:10px;padding:6px 9px;}
 }
-</style></head><body><!-- WELCOME INTRO --><div id="welcome">
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<div id="welcome">
     <div class="welcome-text">
         <span id="typed"></span><span class="cursor" id="cursor"></span>
     </div>
-</div><!-- PORTFOLIO --><div id="portfolio"><header><img src="profile.jpg" class="profile-img" alt="Buddhadeb Ghosh">
-
-<h1 class="name">Buddhadeb Ghosh</h1>
-
-<div class="line"></div>
-
-<p class="subtitle">CIVIL ENGINEERING STUDENT</p>
-
-<p class="scroll">SCROLL TO EXPLORE ↓</p>
-
-</header><section>
-    <h2 class="section-title">About Me</h2><div class="card">
-    <p style="color:#c5c9d2;line-height:1.9;font-size:14px;">
-        Hello! I am Buddhadeb Ghosh, a Civil Engineering student
-        at Jadavpur University. I am passionate about engineering,
-        technology and learning new things.
-    </p>
 </div>
 
-</section><!-- EDUCATION SKILLS LANGUAGES --><section><h2 class="section-title">My Profile</h2>
+<!-- MAIN PORTFOLIO -->
+<div id="portfolio">
 
-<div class="info-row">
+<header>
+    <img src="profile.jpg" class="profile-img" alt="Buddhadeb Ghosh">
+    <h1 class="name">Buddhadeb Ghosh</h1>
+    <div class="line"></div>
+    <p class="subtitle">CIVIL ENGINEERING STUDENT</p>
+    <p class="scroll">SCROLL TO EXPLORE ↓</p>
+</header>
 
-    <!-- EDUCATION -->
+<section>
+    <h2 class="section-title">About Me</h2>
+    <div class="card">
+        <p style="color:#c5c9d2;line-height:1.9;font-size:14px;">
+            Hello! I am Buddhadeb Ghosh, a Civil Engineering student
+            at Jadavpur University. I am passionate about engineering,
+            technology and learning new things.
+        </p>
+    </div>
+</section>
 
-    <div class="info-box" onclick="toggleBox(this)">
-        <h3>Education</h3>
-
-        <div class="info-content">
-            <p><strong>Jadavpur University</strong></p>
-            <p>Bachelor of in Civil Engineering</p>
-        </div>
+<section>
+    <div class="profile-heading">
+        <button class="beyond-button" onclick="openBeyond()">
+            Beyond Engg. ↗
+        </button>
+        <h2 class="section-title">My Profile</h2>
     </div>
 
-    <!-- SKILLS -->
+    <div class="info-row">
 
-    <div class="info-box" onclick="toggleBox(this)">
-        <h3>Skills</h3>
-
-        <div class="info-content">
-            <div class="skills">
-                <span class="skill">Communication</span>
-                <sp an class="skill">Coding</span>
-                <span class="skill">Engineering</span>
-                <span class="skill">Problem Solving</span>
-            
+        <div class="info-box" onclick="toggleBox(this)">
+            <h3>Education</h3>
+            <div class="info-content">
+                <p><strong>Jadavpur University</strong></p>
+                <p>Bachelor of in Civil Engineering</p>
             </div>
         </div>
-    </div>
 
-    <!-- LANGUAGES -->
-
-    <div class="info-box" onclick="toggleBox(this)">
-        <h3>Languages</h3>
-
-        <div class="info-content">
-            <div class="skills">
-                <span class="skill">English</span>
-                <span class="skill">Hindi</span>
-                <span class="skill">Bengali</span>
+        <div class="info-box" onclick="toggleBox(this)">
+            <h3>Skills</h3>
+            <div class="info-content">
+                <div class="skills">
+                    <span class="skill">Communication</span>
+                    <span class="skill">Coding</span>
+                    <span class="skill">Engineering</span>
+                    <span class="skill">Problem Solving</span>
+                </div>
             </div>
         </div>
-    </div>
-</div>
 
-</section><footer>
+        <div class="info-box" onclick="toggleBox(this)">
+            <h3>Languages</h3>
+            <div class="info-content">
+                <div class="skills">
+                    <span class="skill">English</span>
+                    <span class="skill">Hindi</span>
+                    <span class="skill">Bengali</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
     © 2026 Buddhadeb Ghosh | All Rights Reserved
-</footer></div><script>
+</footer>
+
+</div>
+
+<!-- BEYOND ENGG PAGE -->
+<div id="beyondPage">
+    <div class="beyond-container">
+
+        <button class="back-button" onclick="closeBeyond()">← Back to Portfolio</button>
+
+        <h1 class="beyond-title">Beyond Engineering</h1>
+        <p class="beyond-subtitle">
+            A space beyond academics, skills and engineering.
+        </p>
+
+        <div id="loginCard" class="login-card">
+            <h3>Welcome to Beyond Engg.</h3>
+
+            <p class="notice">
+                Please sign in with your Google account to continue.
+                Your verified Gmail address will be shared with the website
+                owner and stored in a Google Sheet for visitor records.
+            </p>
+
+            <div id="googleButton"></div>
+
+            <p id="loginStatus">Please sign in to unlock this page.</p>
+        </div>
+
+        <div id="lockedContent">
+
+            <div class="content-card">
+                <h3>Beyond Engineering</h3>
+                <p>
+                    Welcome! You have successfully signed in.
+                    This is a space to explore interests, ideas,
+                    creativity and experiences beyond engineering.
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h3>Coming Soon</h3>
+                <p>
+                    More content will be added here.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- Hidden iframe for Apps Script response -->
+<iframe name="appsScriptFrame" id="appsScriptFrame" style="display:none"></iframe>
+
+<script>
 
 /* CIVIL ENGINEERING EMOJIS */
 
-const objects = [
+const objects=[
     "📐","📏","⚙️","🏗️","🚧","🧭",
     "📊","📍","🔩","🛠️","🔧","🧰",
     "📡","🗜️","🧱","🏛️","📌","🪛"
 ];
 
-const welcome = document.getElementById("welcome");
+const welcome=document.getElementById("welcome");
 
 for(let i=0;i<35;i++){
-
-    const item = document.createElement("div");
-
-    item.className = "falling";
-    item.textContent = objects[
-        Math.floor(Math.random()*objects.length)
-    ];
-
-    item.style.left = Math.random()*100 + "%";
-    item.style.fontSize = (22+Math.random()*30)+"px";
-    item.style.animationDuration = (4+Math.random()*6)+"s";
-    item.style.animationDelay = (Math.random()*4)+"s";
-
+    const item=document.createElement("div");
+    item.className="falling";
+    item.textContent=objects[Math.floor(Math.random()*objects.length)];
+    item.style.left=Math.random()*100+"%";
+    item.style.fontSize=(22+Math.random()*30)+"px";
+    item.style.animationDuration=(4+Math.random()*6)+"s";
+    item.style.animationDelay=(Math.random()*4)+"s";
     welcome.appendChild(item);
 }
 
-/* CLICK TO EXPAND BOX */
+/* EXPAND BOX */
 
 function toggleBox(selectedBox){
-
-    const boxes = document.querySelectorAll(".info-box");
-
-    boxes.forEach(box=>{
-
-        if(box === selectedBox){
+    document.querySelectorAll(".info-box").forEach(box=>{
+        if(box===selectedBox){
             box.classList.toggle("active");
         }else{
             box.classList.remove("active");
         }
-
     });
-
 }
 
 /* KEYBOARD SOUND */
 
-let audioContext = null;
-let soundEnabled = false;
+let audioContext=null;
+let soundEnabled=false;
 
 function enableSound(){
-
-    if(soundEnabled) return;
+    if(soundEnabled)return;
 
     try{
-        audioContext = new (
-            window.AudioContext ||
-            window.webkitAudioContext
-        )();
-
-        audioContext.resume().then(()=>{
-            soundEnabled = true;
-        });
-
+        audioContext=new(window.AudioContext||window.webkitAudioContext)();
+        audioContext.resume().then(()=>soundEnabled=true);
     }catch(e){
         console.log("Audio unavailable");
     }
 }
 
-/* First tap activates sound */
-
 document.addEventListener("pointerdown",enableSound,{once:true});
 
 function keySound(isBackspace=false){
+    if(!soundEnabled||!audioContext)return;
+    if(audioContext.state!=="running")return;
 
-    if(!soundEnabled || !audioContext) return;
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
 
-    if(audioContext.state !== "running") return;
+    oscillator.type="square";
+    oscillator.frequency.value=isBackspace?180:650+Math.random()*180;
 
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.type = "square";
-
-    oscillator.frequency.value =
-        isBackspace ? 180 : 650 + Math.random()*180;
-
-    gain.gain.setValueAtTime(
-        isBackspace ? 0.035 : 0.025,
-        audioContext.currentTime
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-        0.001,
-        audioContext.currentTime + 0.045
-    );
+    gain.gain.setValueAtTime(isBackspace?.035:.025,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.045);
 
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
 
     oscillator.start();
-    oscillator.stop(audioContext.currentTime+0.05);
+    oscillator.stop(audioContext.currentTime+.05);
 }
 
-/* TYPING AND REVERSE TYPING */
+/* WELCOME TYPING */
 
-const word = "WELCOME";
-const typed = document.getElementById("typed");
-const cursor = document.getElementById("cursor");
-
-let index = 0;
+const word="WELCOME";
+const typed=document.getElementById("typed");
+const cursor=document.getElementById("cursor");
+let index=0;
 
 function typeWelcome(){
-
-    if(index < word.length){
-
-        typed.textContent += word[index];
+    if(index<word.length){
+        typed.textContent+=word[index];
         index++;
-
         keySound(false);
-
         setTimeout(typeWelcome,280);
-
     }else{
-
         setTimeout(reverseWelcome,2000);
     }
 }
 
 function reverseWelcome(){
-
-    if(typed.textContent.length > 0){
-
-        typed.textContent =
-            typed.textContent.slice(0,-1);
-
+    if(typed.textContent.length>0){
+        typed.textContent=typed.textContent.slice(0,-1);
         keySound(true);
-
         setTimeout(reverseWelcome,300);
-
     }else{
-
-        cursor.style.display = "none";
-
+        cursor.style.display="none";
         setTimeout(showPortfolio,400);
     }
 }
 
-/* SHOW PORTFOLIO */
-
 function showPortfolio(){
+    const welcomeScreen=document.getElementById("welcome");
+    const portfolio=document.getElementById("portfolio");
 
-    const welcomeScreen = document.getElementById("welcome");
-    const portfolio = document.getElementById("portfolio");
-
-    welcomeScreen.style.transition = "opacity 1s ease";
-    welcomeScreen.style.opacity = "0";
+    welcomeScreen.style.transition="opacity 1s ease";
+    welcomeScreen.style.opacity="0";
 
     setTimeout(()=>{
-
-        welcomeScreen.style.display = "none";
-        portfolio.style.display = "block";
-
+        welcomeScreen.style.display="none";
+        portfolio.style.display="block";
         window.scrollTo(0,0);
-
     },1000);
 }
+
+/* BEYOND ENGG NAVIGATION */
+
+function openBeyond(){
+    document.getElementById("portfolio").style.display="none";
+    document.getElementById("beyondPage").style.display="block";
+    window.scrollTo(0,0);
+    initializeGoogleLogin();
+}
+
+function closeBeyond(){
+    document.getElementById("beyondPage").style.display="none";
+    document.getElementById("portfolio").style.display="block";
+    window.scrollTo(0,document.querySelector(".profile-heading").offsetTop);
+}
+
+/* GOOGLE LOGIN */
+
+const CLIENT_ID="94214370630-5ju4b8tsc5714b72uhp4vmeot24k8rfp.apps.googleusercontent.com";
+
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxmka5dVxLDupebkUDhOBLxbdEX4_Zo4hWP9kso_NSzAJV6k--rEGXug6Lx3YF6w7Lr/exec";
+
+let googleInitialized=false;
+let loginSubmitted=false;
+
+function initializeGoogleLogin(){
+
+    if(googleInitialized)return;
+
+    if(!window.google||!google.accounts){
+        document.getElementById("loginStatus").textContent=
+            "Google Sign-In is loading. Please try again in a moment.";
+        setTimeout(initializeGoogleLogin,1000);
+        return;
+    }
+
+    google.accounts.id.initialize({
+        client_id:CLIENT_ID,
+        callback:handleGoogleLogin
+    });
+
+    google.accounts.id.renderButton(
+        document.getElementById("googleButton"),
+        {
+            theme:"outline",
+            size:"large",
+            shape:"pill",
+            text:"signin_with"
+        }
+    );
+
+    googleInitialized=true;
+}
+
+function handleGoogleLogin(response){
+
+    if(!response.credential){
+        document.getElementById("loginStatus").textContent=
+            "Google login failed. Please try again.";
+        return;
+    }
+
+    document.getElementById("loginStatus").textContent=
+        "Verifying your Google account...";
+
+    loginSubmitted=true;
+
+    const form=document.createElement("form");
+    form.method="POST";
+    form.action=SCRIPT_URL;
+    form.target="appsScriptFrame";
+
+    const input=document.createElement("input");
+    input.type="hidden";
+    input.name="credential";
+    input.value=response.credential;
+
+    form.appendChild(input);
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
+}
+
+/* RECEIVE BACKEND RESPONSE */
+
+window.addEventListener("message",function(event){
+
+    if(!loginSubmitted)return;
+
+    let result;
+
+    try{
+        result=typeof event.data==="string"
+            ?JSON.parse(event.data)
+            :event.data;
+
+        if(typeof result==="string"){
+            result=JSON.parse(result);
+        }
+    }catch(error){
+        return;
+    }
+
+    if(!result||result.type!=="BEYOND_ENGG_RESULT")return;
+
+    loginSubmitted=false;
+
+    if(result.success){
+
+        document.getElementById("loginCard").style.display="none";
+        document.getElementById("lockedContent").style.display="block";
+
+    }else{
+
+        document.getElementById("loginStatus").textContent=
+            result.message||"Verification failed. Please try again.";
+
+    }
+
+});
 
 /* AUTO START */
 
 window.addEventListener("load",()=>{
-
     setTimeout(typeWelcome,700);
-
 });
 
-</script></body>
+</script>
+
+</body>
 </html>
