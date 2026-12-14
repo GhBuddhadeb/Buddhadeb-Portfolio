@@ -347,8 +347,9 @@ function enableSound(){
             window.webkitAudioContext
         )();
 
-        audioContext.resume();
-        soundEnabled = true;
+        audioContext.resume().then(()=>{
+            soundEnabled = true;
+        });
 
     }catch(e){
         console.log("Audio unavailable");
@@ -409,13 +410,13 @@ function typeWelcome(){
 
         keySound(false);
 
-        setTimeout(typeWelcome,180);
+        // Classic slow typing
+        setTimeout(typeWelcome,280);
 
     }else{
 
-        /* Keep WELCOME visible */
-
-        setTimeout(reverseWelcome,1500);
+        // Pause after completing WELCOME
+        setTimeout(reverseWelcome,2000);
     }
 }
 
@@ -428,7 +429,8 @@ function reverseWelcome(){
 
         keySound(true);
 
-        setTimeout(reverseWelcome,160);
+        // Slow backspace effect
+        setTimeout(reverseWelcome,300);
 
     }else{
 
