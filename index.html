@@ -1,13 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buddhadeb Ghosh | Portfolio</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-
-<style>
+<title>Buddhadeb Ghosh | Portfolio</title><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet"><style>
 *{margin:0;padding:0;box-sizing:border-box}
 
 body{
@@ -27,7 +22,8 @@ body{
  justify-content:center;
  align-items:center;
  z-index:1000;
- transition:opacity 1.5s,visibility 1.5s;
+ overflow:hidden;
+ transition:opacity 1.2s,visibility 1.2s;
 }
 
 #welcome.hide{
@@ -41,29 +37,75 @@ body{
  letter-spacing:10px;
  color:#e6c88d;
  text-shadow:0 0 30px #cba45b;
- animation:appear 2s ease;
+ position:relative;
+ z-index:5;
+}
+
+.welcome-text span{
+ display:inline-block;
+ animation:appear .7s both;
 }
 
 @keyframes appear{
- from{opacity:0;transform:scale(.7)}
+ from{opacity:0;transform:scale(.5)}
  to{opacity:1;transform:scale(1)}
 }
 
-/* FALLING CIVIL INSTRUMENTS */
+/* WELCOME LETTER BREAK */
+
+.welcome-text.break span{
+ animation:letterBreak 1.8s forwards;
+ animation-delay:var(--delay);
+}
+
+@keyframes letterBreak{
+ 0%{
+  opacity:1;
+  transform:translate(0,0) rotate(0);
+ }
+ 35%{
+  opacity:1;
+ }
+ 100%{
+  opacity:0;
+  transform:translate(var(--side),110vh) rotate(var(--rotation));
+ }
+}
+
+/* FALLING INSTRUMENTS */
 
 .falling{
  position:absolute;
- top:-60px;
- color:#e8c98d;
- animation:fall linear forwards;
+ top:-130px;
+ left:var(--left);
+ width:var(--size);
+ height:var(--size);
+ opacity:0;
  pointer-events:none;
- white-space:nowrap;
+ animation:instrumentFall var(--duration) var(--delay) linear forwards;
+ z-index:2;
 }
 
-@keyframes fall{
- to{
- transform:translateY(115vh) rotate(360deg);
- opacity:0;
+.falling svg{
+ width:100%;
+ height:100%;
+ overflow:visible;
+ filter:drop-shadow(0 0 7px #d6b87855);
+}
+
+@keyframes instrumentFall{
+ 0%{
+  opacity:0;
+  transform:translate3d(0,0,0) rotate(0deg);
+ }
+ 10%{opacity:1}
+ 50%{
+  transform:translate3d(var(--drift),55vh,0) rotate(var(--spin));
+ }
+ 90%{opacity:1}
+ 100%{
+  opacity:0;
+  transform:translate3d(var(--drift2),115vh,0) rotate(var(--spin2));
  }
 }
 
@@ -217,136 +259,166 @@ footer{
  font-size:12px;
  border-top:1px solid #ffffff15;
 }
-</style>
-</head>
 
-<body>
-
-<!-- WELCOME -->
-
-<div id="welcome">
- <div class="welcome-text">WELCOME</div>
-</div>
-
-<!-- MAIN -->
-
-<div id="website">
-
-<header class="hero">
-
- <div class="profile">
+@media(prefers-reduced-motion:reduce){
+ .falling{animation:none;display:none}
+ .welcome-text.break span{animation:none;opacity:0}
+}
+</style></head><body><div id="welcome">
+ <div class="welcome-text" id="welcomeText"></div>
+</div><div id="website"><header class="hero"> <div class="profile">
   <img src="profile.jpg" alt="Buddhadeb Ghosh">
- </div>
-
- <h1 class="name" id="myName"></h1>
-
- <div class="line"></div>
-
- <p class="subtitle">
+ </div> <h1 class="name" id="myName"></h1> <div class="line"></div> <p class="subtitle">
  CIVIL ENGINEERING STUDENT
- </p>
-
- <div class="scroll">SCROLL TO EXPLORE ↓</div>
-
-</header>
-
-<section>
-
- <div class="heading">INTRODUCTION</div>
-
- <h2>About Me</h2>
-
- <p class="description">
+ </p> <div class="scroll">SCROLL TO EXPLORE ↓</div></header><section> <div class="heading">INTRODUCTION</div> <h2>About Me</h2> <p class="description">
  Hello! I'm Buddhadeb Ghosh, a Civil Engineering student
  at Jadavpur University. I am interested in engineering,
  technology, creativity and learning new things.
  I believe in continuous learning and personal growth.
- </p>
-
- <div class="cards">
-
-  <div class="card">
+ </p> <div class="cards">  <div class="card">
    <h3>Education</h3>
    <p>
    University: Jadavpur University<br>
    Department: Civil Engineering
    </p>
-  </div>
-
-  <div class="card">
+  </div>  <div class="card">
    <h3>Skills</h3>
    <p>
    Communication<br>
    Coding<br>
    Engineering
    </p>
-  </div>
-
-  <div class="card">
+  </div>  <div class="card">
    <h3>Languages</h3>
    <p>
    Bengali<br>
    English<br>
    Hindi
    </p>
-  </div>
-
- </div>
-
-</section>
-
-<footer>
+  </div> </div></section><footer>
  © 2026 Buddhadeb Ghosh
  <br><br>
  PERSONAL PORTFOLIO
-</footer>
+</footer></div><script>
 
-</div>
+/* WELCOME LETTERS */
 
-<script>
+const welcomeText=document.getElementById("welcomeText");
 
-// CIVIL ENGINEERING OBJECTS
+[..."WELCOME"].forEach((letter,index)=>{
+ const span=document.createElement("span");
+ span.textContent=letter;
+ span.style.animationDelay=(index*.12)+"s";
+ welcomeText.appendChild(span);
+});
 
-const objects=[
- "📐","📏","⚙️","🏗️","🚧","🧭",
- "THEODOLITE","TOTAL STATION","LEVEL",
- "📊","📍","🔩"
+/* CIVIL ENGINEERING SVG ILLUSTRATIONS */
+
+const instruments=[
+
+/* TOTAL STATION */
+
+`<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+ <g fill="none" stroke="#e8ca91" stroke-width="3" stroke-linejoin="round">
+  <path d="M60 8 L83 20 L83 48 L60 58 L37 48 L37 20 Z" fill="#34445c"/>
+  <circle cx="60" cy="32" r="15" fill="#17283c"/>
+  <circle cx="60" cy="32" r="8" fill="#d6b878"/>
+  <path d="M37 25 L12 17 L12 34 L37 41" fill="#34445c"/>
+  <path d="M83 25 L108 17 L108 34 L83 41" fill="#34445c"/>
+  <path d="M60 58 L60 85"/>
+  <path d="M42 85 L78 85 L70 98 L50 98 Z" fill="#34445c"/>
+  <path d="M60 98 L22 145 M60 98 L98 145 M60 98 L60 145"/>
+ </g>
+ <circle cx="60" cy="32" r="4" fill="#fff1bd"/>
+</svg>`,
+
+/* AUTO LEVEL */
+
+`<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+ <g fill="none" stroke="#e8ca91" stroke-width="3" stroke-linejoin="round">
+  <path d="M23 43 L97 43 L88 76 L32 76 Z" fill="#34445c"/>
+  <path d="M23 43 L32 30 L88 30 L97 43" fill="#26384e"/>
+  <circle cx="60" cy="54" r="17" fill="#14253b"/>
+  <circle cx="60" cy="54" r="10" fill="#d6b878"/>
+  <path d="M32 76 L88 76 L75 91 L45 91 Z" fill="#34445c"/>
+  <path d="M60 91 L20 145 M60 91 L100 145 M60 91 L60 145"/>
+ </g>
+ <circle cx="60" cy="54" r="5" fill="#fff1bd"/>
+</svg>`,
+
+/* THEODOLITE */
+
+`<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+ <g fill="none" stroke="#e8ca91" stroke-width="3" stroke-linejoin="round">
+  <path d="M25 32 L95 32 L95 60 L25 60 Z" fill="#34445c"/>
+  <path d="M25 32 L43 17 L77 17 L95 32" fill="#26384e"/>
+  <circle cx="60" cy="46" r="14" fill="#14253b"/>
+  <circle cx="60" cy="46" r="7" fill="#d6b878"/>
+  <path d="M25 45 L8 45 M95 45 L112 45"/>
+  <path d="M60 60 L60 91"/>
+  <path d="M40 91 L80 91 L70 104 L50 104 Z" fill="#34445c"/>
+  <path d="M60 104 L20 145 M60 104 L100 145 M60 104 L60 145"/>
+ </g>
+</svg>`,
+
+/* SURVEY TRIPOD */
+
+`<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+ <g fill="none" stroke="#e8ca91" stroke-width="4" stroke-linecap="round">
+  <path d="M60 12 L60 52"/>
+  <path d="M25 30 L95 30 L95 52 L25 52 Z" fill="#34445c"/>
+  <circle cx="60" cy="41" r="11" fill="#d6b878"/>
+  <path d="M60 52 L20 145 M60 52 L100 145 M60 52 L60 145"/>
+ </g>
+</svg>`
+
 ];
+
+/* RANDOM FALLING ANIMATION */
+
+function random(min,max){
+ return Math.random()*(max-min)+min;
+}
 
 function fallingObjects(){
 
- for(let i=0;i<35;i++){
+ const screen=document.getElementById("welcome");
 
-  let item=document.createElement("div");
+ const count=35;
+
+ for(let i=0;i<count;i++){
+
+  const item=document.createElement("div");
 
   item.className="falling";
 
-  item.innerText=
-  objects[Math.floor(Math.random()*objects.length)];
+  const svg=instruments[
+   Math.floor(Math.random()*instruments.length)
+  ];
 
-  item.style.left=Math.random()*100+"vw";
+  item.innerHTML=svg;
 
-  item.style.animationDuration=
-  (4+Math.random()*5)+"s";
+  item.style.setProperty("--left",random(0,95)+"vw");
+  item.style.setProperty("--size",random(35,85)+"px");
+  item.style.setProperty("--duration",random(4,8)+"s");
+  item.style.setProperty("--delay",random(0,2)+"s");
 
-  item.style.animationDelay=
-  Math.random()*2+"s";
+  item.style.setProperty("--drift",random(-120,120)+"px");
+  item.style.setProperty("--drift2",random(-180,180)+"px");
+  item.style.setProperty("--spin",random(-240,240)+"deg");
+  item.style.setProperty("--spin2",random(-500,500)+"deg");
 
-  item.style.fontSize=
-  (16+Math.random()*15)+"px";
+  screen.appendChild(item);
 
-  document.getElementById("welcome").appendChild(item);
-
-  setTimeout(()=>item.remove(),11000);
+  setTimeout(()=>item.remove(),12000);
  }
 }
 
-// HANDWRITING STYLE NAME
+/* HANDWRITING STYLE NAME */
 
 function writeName(){
 
  const name="Buddhadeb Ghosh";
-
  const target=document.getElementById("myName");
 
  [...name].forEach((letter,index)=>{
@@ -362,7 +434,19 @@ function writeName(){
  });
 }
 
+/* START ANIMATION */
+
 fallingObjects();
+
+setTimeout(()=>{
+ welcomeText.classList.add("break");
+
+ [...welcomeText.children].forEach((letter)=>{
+  letter.style.setProperty("--delay",random(0,.6)+"s");
+  letter.style.setProperty("--side",random(-100,100)+"px");
+  letter.style.setProperty("--rotation",random(-360,360)+"deg");
+ });
+},3500);
 
 setTimeout(()=>{
 
@@ -372,9 +456,7 @@ setTimeout(()=>{
 
  writeName();
 
-},6500);
+},6200);
 
-</script>
-
-</body>
+</script></body>
 </html>
