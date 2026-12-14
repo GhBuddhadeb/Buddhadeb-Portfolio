@@ -2,12 +2,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Buddhadeb Ghosh | Portfolio</title><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet"><style>
-
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
  background:#080b14;
@@ -16,7 +11,7 @@ body{
  overflow-x:hidden;
 }
 
-/* WELCOME SCREEN */
+/* WELCOME */
 
 #welcome{
  position:fixed;
@@ -27,18 +22,12 @@ body{
  align-items:center;
  z-index:1000;
  overflow:hidden;
- transition:opacity 1.2s,visibility 1.2s;
-}
-
-#welcome.hide{
- opacity:0;
- visibility:hidden;
 }
 
 .welcome-text{
  font-family:Cinzel,serif;
- font-size:clamp(40px,12vw,100px);
- letter-spacing:10px;
+ font-size:clamp(42px,12vw,100px);
+ letter-spacing:8px;
  color:#e6c88d;
  text-shadow:0 0 30px #cba45b;
  position:relative;
@@ -47,115 +36,81 @@ body{
 
 .welcome-text span{
  display:inline-block;
- animation:welcomeAppear .7s both;
+ opacity:0;
+ animation:keyType .25s forwards;
+ animation-delay:var(--typing);
 }
 
-@keyframes welcomeAppear{
- from{
-  opacity:0;
-  transform:scale(.4) translateY(30px);
- }
- to{
-  opacity:1;
-  transform:scale(1) translateY(0);
- }
+@keyframes keyType{
+ 0%{opacity:0;transform:translateY(12px) scale(.8)}
+ 70%{opacity:1;transform:translateY(-3px)}
+ 100%{opacity:1;transform:translateY(0) scale(1)}
 }
 
-/* WELCOME EXPLOSION AND FALL */
+/* LETTERS BREAK AND FALL */
 
 .welcome-text.break span{
- animation:explodeFall 2.5s ease-in forwards;
- animation-delay:var(--delay);
+ animation:breakFall 2.2s ease-in forwards;
+ animation-delay:var(--fall);
 }
 
-@keyframes explodeFall{
-
+@keyframes breakFall{
  0%{
   opacity:1;
-  transform:translate(0,0) rotate(0deg) scale(1);
+  transform:translate(0,0) rotate(0);
  }
-
- 18%{
+ 20%{
   opacity:1;
-  transform:
-   translate(var(--side),var(--up))
-   rotate(var(--rotation))
-   scale(1.2);
+  transform:translate(var(--x),var(--y)) rotate(var(--r));
  }
-
  100%{
   opacity:0;
-  transform:
-   translate(var(--side2),110vh)
-   rotate(var(--rotation2))
-   scale(.35);
+  transform:translate(var(--x2),110vh) rotate(var(--r2)) scale(.3);
  }
-
 }
 
-/* REAL INSTRUMENT PHOTOGRAPHS */
+/* FALLING INSTRUMENT EMOJIS */
 
 .falling{
  position:absolute;
- top:-180px;
+ top:-100px;
  left:var(--left);
- width:var(--size);
- height:var(--height);
- opacity:0;
+ font-size:var(--size);
+ animation:instrumentFall var(--duration) var(--delay) linear forwards;
  pointer-events:none;
  z-index:2;
- animation:
-  instrumentFall var(--duration) var(--delay) linear forwards;
-}
-
-.falling img{
- width:100%;
- height:100%;
- object-fit:contain;
- border-radius:9px;
- filter:drop-shadow(0 8px 12px #0009);
+ filter:drop-shadow(0 5px 8px #0008);
 }
 
 @keyframes instrumentFall{
-
  0%{
   opacity:0;
-  transform:translate(0,-10vh) rotate(0deg);
+  transform:translate(0,-10vh) rotate(0);
  }
-
- 12%{
-  opacity:1;
- }
-
+ 10%{opacity:1}
  50%{
-  transform:
-   translate(var(--drift),55vh)
-   rotate(var(--spin));
+  transform:translate(var(--drift),55vh) rotate(var(--spin));
  }
-
- 85%{
-  opacity:1;
- }
-
  100%{
   opacity:0;
-  transform:
-   translate(var(--drift2),115vh)
-   rotate(var(--spin2));
+  transform:translate(var(--drift2),115vh) rotate(var(--spin2));
  }
-
 }
 
 /* MAIN WEBSITE */
+
+#welcome.hide{
+ opacity:0;
+ visibility:hidden;
+ transition:opacity 1.3s,visibility 1.3s;
+}
 
 #website{
  opacity:0;
  transition:opacity 2s;
 }
 
-#website.show{
- opacity:1;
-}
+#website.show{opacity:1}
 
 .hero{
  min-height:100vh;
@@ -166,7 +121,6 @@ body{
  text-align:center;
  padding:40px 20px;
  position:relative;
-
  background:
  linear-gradient(#070b15c9,#070b15e8),
  url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1400")
@@ -301,29 +255,16 @@ footer{
 }
 
 @media(max-width:600px){
-
- .welcome-text{
-  letter-spacing:5px;
- }
-
- .profile{
-  width:155px;
-  height:155px;
- }
-
- .falling{
-  max-width:90px;
- }
-
+ .welcome-text{letter-spacing:4px}
+ .profile{width:155px;height:155px}
 }
-
-</style></head><body><!-- WELCOME --><div id="welcome"> <div class="welcome-text" id="welcomeText"></div></div><!-- MAIN WEBSITE --><div id="website"><header class="hero"> <div class="profile">
+</style></head><body><!-- WELCOME SCREEN --><div id="welcome">
+ <div class="welcome-text" id="welcomeText"></div>
+</div><!-- MAIN WEBSITE --><div id="website"><header class="hero"> <div class="profile">
   <img src="profile.jpg" alt="Buddhadeb Ghosh">
  </div> <h1 class="name" id="myName"></h1> <div class="line"></div> <p class="subtitle">
  CIVIL ENGINEERING STUDENT
- </p> <div class="scroll">
- SCROLL TO EXPLORE ↓
- </div></header><section> <div class="heading">INTRODUCTION</div> <h2>About Me</h2> <p class="description">
+ </p> <div class="scroll">SCROLL TO EXPLORE ↓</div></header><section> <div class="heading">INTRODUCTION</div> <h2>About Me</h2> <p class="description">
  Hello! I'm Buddhadeb Ghosh, a Civil Engineering student
  at Jadavpur University. I am interested in engineering,
  technology, creativity and learning new things.
@@ -348,20 +289,57 @@ footer{
    English<br>
    Hindi
    </p>
-  </div> </div></section><footer>© 2026 Buddhadeb Ghosh
-
-<br><br>
-
-PERSONAL PORTFOLIO
-
-<br><br>
-
-Instrument photographs:
-Wikimedia Commons
-
+  </div> </div>
+</section><footer>
+ © 2026 Buddhadeb Ghosh
+ <br><br>
+ PERSONAL PORTFOLIO
 </footer></div><script>
 
-/* WELCOME LETTERS */
+/* RANDOM */
+
+function random(min,max){
+ return Math.random()*(max-min)+min;
+}
+
+/* KEYBOARD SOUND */
+
+let audioContext;
+
+function playKeySound(){
+
+ try{
+  if(!audioContext){
+   audioContext=new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  if(audioContext.state==="suspended"){
+   audioContext.resume();
+  }
+
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  oscillator.type="square";
+  oscillator.frequency.value=random(650,1000);
+
+  gain.gain.setValueAtTime(.025,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+   .001,audioContext.currentTime+.045
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime+.05);
+
+ }catch(e){
+  console.log("Audio unavailable");
+ }
+}
+
+/* WELCOME TYPING */
 
 const welcomeText=document.getElementById("welcomeText");
 
@@ -370,160 +348,115 @@ const welcomeText=document.getElementById("welcomeText");
  const span=document.createElement("span");
 
  span.textContent=letter;
-
- span.style.animationDelay=(index*.12)+"s";
+ span.style.setProperty("--typing",(index*.28)+"s");
 
  welcomeText.appendChild(span);
 
 });
 
+/* CIVIL ENGINEERING EMOJI OBJECTS */
 
-/* REAL CIVIL ENGINEERING PHOTOS */
-
-const instruments=[
-
- {
-  name:"TOTAL STATION",
-  image:"https://commons.wikimedia.org/wiki/Special:FilePath/Surveying%20with%20total%20station%2001.jpg"
- },
-
- {
-  name:"AUTO LEVEL",
-  image:"https://commons.wikimedia.org/wiki/Special:FilePath/Level%20%28instrument%29.jpg"
- },
-
- {
-  name:"THEODOLITE",
-  image:"https://commons.wikimedia.org/wiki/Special:FilePath/Surveying%20Theodolite.jpg"
- },
-
- {
-  name:"AUTO LEVEL",
-  image:"https://commons.wikimedia.org/wiki/Special:FilePath/Niwelator%20automatyczny.jpg"
- }
-
+const objects=[
+ "📐",
+ "📏",
+ "⚙️",
+ "🏗️",
+ "🚧",
+ "🧭",
+ "📡",
+ "🔩",
+ "📊",
+ "📍",
+ "🛠️",
+ "🔧",
+ "🗜️",
+ "📌",
+ "🧰"
 ];
 
-
-/* RANDOM NUMBER */
-
-function random(min,max){
- return Math.random()*(max-min)+min;
-}
-
-
-/* RANDOM FALLING INSTRUMENTS */
+/* FALLING OBJECTS */
 
 function fallingObjects(){
 
  const screen=document.getElementById("welcome");
 
- const count=25;
+ const count=35;
 
  for(let i=0;i<count;i++){
-
-  const instrument=
-   instruments[Math.floor(Math.random()*instruments.length)];
 
   const item=document.createElement("div");
 
   item.className="falling";
 
-  const img=document.createElement("img");
+  item.textContent=objects[
+   Math.floor(Math.random()*objects.length)
+  ];
 
-  img.src=instrument.image;
-  img.alt=instrument.name;
-  img.draggable=false;
-
-  img.onerror=()=>{
-   item.remove();
-  };
-
-  item.appendChild(img);
-
-  item.style.setProperty("--left",random(0,90)+"vw");
-
-  item.style.setProperty("--size",random(55,105)+"px");
-
-  item.style.setProperty("--height",random(65,120)+"px");
-
-  item.style.setProperty("--duration",random(4,7)+"s");
-
-  item.style.setProperty("--delay",random(0,1.8)+"s");
-
+  item.style.setProperty("--left",random(0,95)+"vw");
+  item.style.setProperty("--size",random(24,48)+"px");
+  item.style.setProperty("--duration",random(4,8)+"s");
+  item.style.setProperty("--delay",random(0,2)+"s");
   item.style.setProperty("--drift",random(-130,130)+"px");
-
   item.style.setProperty("--drift2",random(-180,180)+"px");
-
-  item.style.setProperty("--spin",random(-250,250)+"deg");
-
+  item.style.setProperty("--spin",random(-300,300)+"deg");
   item.style.setProperty("--spin2",random(-650,650)+"deg");
 
   screen.appendChild(item);
 
-  setTimeout(()=>{
-   item.remove();
-  },9500);
-
+  setTimeout(()=>item.remove(),11000);
  }
 
 }
 
-
-/* HANDWRITING NAME */
+/* NAME HANDWRITING */
 
 function writeName(){
 
  const name="Buddhadeb Ghosh";
-
  const target=document.getElementById("myName");
 
  [...name].forEach((letter,index)=>{
 
-  let span=document.createElement("span");
+  const span=document.createElement("span");
 
   span.innerText=letter===" "?"\u00a0":letter;
-
   span.style.animationDelay=(index*.17)+"s";
 
   target.appendChild(span);
 
  });
-
 }
 
-
-/* START ANIMATION */
+/* START */
 
 fallingObjects();
 
+/* KEYBOARD SOUND TIMING */
 
-/* WELCOME BREAKS AND FALLS */
+[..."WELCOME"].forEach((letter,index)=>{
+ setTimeout(playKeySound, index*280);
+});
+
+/* BREAK WELCOME */
 
 setTimeout(()=>{
 
  welcomeText.classList.add("break");
 
- [...welcomeText.children].forEach((letter)=>{
+ [...welcomeText.children].forEach(letter=>{
 
-  letter.style.setProperty("--delay",random(0,.5)+"s");
-
-  letter.style.setProperty("--side",random(-150,150)+"px");
-
-  letter.style.setProperty("--up",random(-180,-50)+"px");
-
-  letter.style.setProperty("--side2",random(-250,250)+"px");
-
-  letter.style.setProperty("--rotation",random(-180,180)+"deg");
-
-  letter.style.setProperty("--rotation2",random(-720,720)+"deg");
+  letter.style.setProperty("--fall",random(0,.5)+"s");
+  letter.style.setProperty("--x",random(-150,150)+"px");
+  letter.style.setProperty("--y",random(-150,-50)+"px");
+  letter.style.setProperty("--x2",random(-250,250)+"px");
+  letter.style.setProperty("--r",random(-180,180)+"deg");
+  letter.style.setProperty("--r2",random(-720,720)+"deg");
 
  });
 
-},3500);
+},4000);
 
-
-/* SHOW PORTFOLIO */
+/* OPEN WEBSITE */
 
 setTimeout(()=>{
 
@@ -533,7 +466,7 @@ setTimeout(()=>{
 
  writeName();
 
-},6100);
+},6700);
 
 </script></body>
 </html>
