@@ -1,15 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buddhadeb Ghosh | Portfolio</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-
-<style>
+<title>Buddhadeb Ghosh | Portfolio</title><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"><script src="https://accounts.google.com/gsi/client" async defer></script><style>
 *{margin:0;padding:0;box-sizing:border-box;}
 
 body{
@@ -392,6 +385,17 @@ footer{
     font-size:12px;
 }
 
+/* WORK IN PROGRESS */
+
+.working-progress{
+    text-align:center;
+    color:#ff2020;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:1px;
+    padding:15px 15px 35px;
+}
+
 /* MOBILE */
 
 @media(max-width:600px){
@@ -405,30 +409,17 @@ footer{
     .info-content p{font-size:11px;}
     .skill{font-size:10px;padding:6px 9px;}
 }
-</style>
-</head>
-
-<body>
-
-<!-- WELCOME -->
-<div id="welcome">
+</style></head><body><!-- WELCOME --><div id="welcome">
     <div class="welcome-text">
         <span id="typed"></span><span class="cursor" id="cursor"></span>
     </div>
-</div>
-
-<!-- MAIN PORTFOLIO -->
-<div id="portfolio">
-
-<header>
+</div><!-- MAIN PORTFOLIO --><div id="portfolio"><header>
     <img src="profile.jpg" class="profile-img" alt="Buddhadeb Ghosh">
     <h1 class="name">Buddhadeb Ghosh</h1>
     <div class="line"></div>
     <p class="subtitle">CIVIL ENGINEERING STUDENT</p>
     <p class="scroll">SCROLL TO EXPLORE ↓</p>
-</header>
-
-<section>
+</header><section>
     <h2 class="section-title">About Me</h2>
     <div class="card">
         <p style="color:#c5c9d2;line-height:1.9;font-size:14px;">
@@ -437,109 +428,95 @@ footer{
             technology and learning new things.
         </p>
     </div>
-</section>
-
-<section>
+</section><section>
     <div class="profile-heading">
         <button class="beyond-button" onclick="openBeyond()">
-            Beyond Engg. ↗
+            Beyond Engg. ↗️
         </button>
         <h2 class="section-title">My Profile</h2>
+    </div><div class="info-row">
+
+    <div class="info-box" onclick="toggleBox(this)">
+        <h3>Education</h3>
+        <div class="info-content">
+            <p><strong>Jadavpur University</strong></p>
+            <p>Bachelor of in Civil Engineering</p>
+        </div>
     </div>
 
-    <div class="info-row">
-
-        <div class="info-box" onclick="toggleBox(this)">
-            <h3>Education</h3>
-            <div class="info-content">
-                <p><strong>Jadavpur University</strong></p>
-                <p>Bachelor of in Civil Engineering</p>
+    <div class="info-box" onclick="toggleBox(this)">
+        <h3>Skills</h3>
+        <div class="info-content">
+            <div class="skills">
+                <span class="skill">Communication</span>
+                <span class="skill">Coding</span>
+                <span class="skill">Engineering</span>
+                <span class="skill">Problem Solving</span>
             </div>
         </div>
-
-        <div class="info-box" onclick="toggleBox(this)">
-            <h3>Skills</h3>
-            <div class="info-content">
-                <div class="skills">
-                    <span class="skill">Communication</span>
-                    <span class="skill">Coding</span>
-                    <span class="skill">Engineering</span>
-                    <span class="skill">Problem Solving</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="info-box" onclick="toggleBox(this)">
-            <h3>Languages</h3>
-            <div class="info-content">
-                <div class="skills">
-                    <span class="skill">English</span>
-                    <span class="skill">Hindi</span>
-                    <span class="skill">Bengali</span>
-                </div>
-            </div>
-        </div>
-
     </div>
-</section>
 
-<footer>
-    © 2026 Buddhadeb Ghosh | All Rights Reserved
-</footer>
+    <div class="info-box" onclick="toggleBox(this)">
+        <h3>Languages</h3>
+        <div class="info-content">
+            <div class="skills">
+                <span class="skill">English</span>
+                <span class="skill">Hindi</span>
+                <span class="skill">Bengali</span>
+            </div>
+        </div>
+    </div>
 
 </div>
 
-<!-- BEYOND ENGG PAGE -->
-<div id="beyondPage">
-    <div class="beyond-container">
+</section><footer>
+    ©️ 2026 Buddhadeb Ghosh | All Rights Reserved
+</footer><!-- WORK IN PROGRESS - BOTTOM OF PORTFOLIO --><p class="working-progress">
+    Working in progress....
+</p></div><!-- BEYOND ENGG PAGE --><div id="beyondPage">
+    <div class="beyond-container">    <button class="back-button" onclick="closeBeyond()">← Back to Portfolio</button>
 
-        <button class="back-button" onclick="closeBeyond()">← Back to Portfolio</button>
+    <h1 class="beyond-title">Beyond Engineering</h1>
 
-        <h1 class="beyond-title">Beyond Engineering</h1>
-        <p class="beyond-subtitle">
-            A space beyond academics, skills and engineering.
+    <p class="beyond-subtitle">
+        A space beyond academics, skills and engineering.
+    </p>
+
+    <div id="loginCard" class="login-card">
+        <h3>Welcome to Beyond Engg.</h3>
+
+        <p class="notice">
+            Please sign in with your Google account to continue.
         </p>
 
-        <div id="loginCard" class="login-card">
-            <h3>Welcome to Beyond Engg.</h3>
+        <div id="googleButton"></div>
 
-            <p class="notice">
-                Please sign in with your Google account to continue.
-                
+        <p id="loginStatus">Please sign in to unlock this page.</p>
+    </div>
+
+    <div id="lockedContent">
+
+        <div class="content-card">
+            <h3>Beyond Engineering</h3>
+            <p>
+                Welcome! You have successfully signed in.
+                This is a space to explore interests, ideas,
+                creativity and experiences beyond engineering.
             </p>
-
-            <div id="googleButton"></div>
-
-            <p id="loginStatus">Please sign in to unlock this page.</p>
         </div>
 
-        <div id="lockedContent">
-
-            <div class="content-card">
-                <h3>Beyond Engineering</h3>
-                <p>
-                    Welcome! You have successfully signed in.
-                    This is a space to explore interests, ideas,
-                    creativity and experiences beyond engineering.
-                </p>
-            </div>
-
-            <div class="content-card">
-                <h3>Coming Soon</h3>
-                <p>
-                    More content will be added here.
-                </p>
-            </div>
-
+        <div class="content-card">
+            <h3>Coming Soon</h3>
+            <p>
+                More content will be added here.
+            </p>
         </div>
 
     </div>
+
 </div>
 
-<!-- Hidden iframe for Apps Script response -->
-<iframe name="appsScriptFrame" id="appsScriptFrame" style="display:none"></iframe>
-
-<script>
+</div><!-- Hidden iframe for Apps Script response --><iframe name="appsScriptFrame" id="appsScriptFrame" style="display:none"></iframe><script>
 
 /* CIVIL ENGINEERING EMOJIS */
 
@@ -781,9 +758,5 @@ window.addEventListener("load",()=>{
     setTimeout(typeWelcome,700);
 });
 
-</script> 
-
-
-
-</body>
+</script></body>
 </html>
